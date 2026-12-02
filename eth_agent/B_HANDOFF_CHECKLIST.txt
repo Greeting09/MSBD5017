@@ -1,0 +1,54 @@
+给成员 B：Agent 量化结果交接清单
+
+现有24行评估表和报告已经接入，不必为Agent重新训练，也不要求找到有效交易信号。
+请先交接真实现有结果；不要补造冻结时间或把已查看的2026年区间当成全新测试集。
+
+第一批（优先级最高）
+
+1. evaluations.csv：沿用当前24行表及字段。
+   四个新增指标 × 1/7日预测 × 0/1/2日额外滞后。
+   继续保留含DEX基准、市场基准、扩展模型RMSE、样本起止、数量、收益结束日、7/14/28日区间。
+   差值统一为 扩展RMSE − 含DEX基准RMSE，单位bp；负数改善。
+   同期限同滞后下，各指标必须使用相同评分日期和基准预测。
+
+2. oos_predictions.csv：逐日预测，长表，一行对应一个指标/期限/滞后/预测起点。
+   必需字段：
+   metric,horizon_days,extra_lag_days,origin_utc,exit_utc,actual_return,baseline_prediction,model_prediction
+   日期YYYY-MM-DD；收益和预测都用小数，不是百分数，不是bp。
+   actual_return = P(exit)/P(origin)-1；exit-origin等于horizon_days。
+   metric取值与评估表model列一致。不要重复同一组参数同一天的记录。
+   baseline_prediction必须是当前含DEX基准，而不是market-only预测。
+   建议追加experiment_id、model_version、feature_observation_utc，便于审计。
+
+3. experiment_manifest.json：填充data/experiment_manifest.example.json。
+   提供模型版本、实验编号、真实冻结时间（包含时区）、训练与验证截止日、数据文件哈希。
+   每个模型/期限/滞后的实际参数、截距、系数、特征标准化参数或保存的模型文件位置。
+   每个指标的公式、窗口、标准差口径、缺失处理、时间对齐，以及明确的基准组成。
+   sample_previously_inspected当前应为true。
+   没有可靠冻结记录就先不交manifest，Agent会继续显示Exploratory，绝不伪造frozen状态。
+   哈希须针对Agent实际读取的字节文件；转换日期或重新保存CSV会改变哈希。
+
+第二批（最终研究复现所需）
+
+4. training_and_evaluation代码或Notebook + requirements/运行说明：
+   原始数据 -> 特征 -> 时间切分/跨界剔除 -> 参数选择 -> 冻结重拟合 -> 逐日预测 -> 指标。
+   同时给出实际随机种子、依赖版本与执行命令。可以交模型文件加训练代码。
+
+5. uncertainty_method.txt及重抽样代码：
+   配对循环分块重抽样流程、次数、种子、7/14/28日区间算法、符号方向。
+   明确区间是否做多重比较调整；不要将置信区间解释成盈利概率。
+
+6. 参考答案：请确认question_bank.json中量化问题的预期结论，
+   尤其是TVL点估计改善但区间跨零、活跃地址7日误差增加、不同滞后的解释。
+
+当前Agent会自动检查哪些内容
+   - 24组唯一设置、同组样本范围/基准、RMSE差值及区间方向。
+   - manifest绑定的数据哈希、所请求模型版本。
+   - 收到逐日预测后，validate_handoff可复算24组RMSE并检查评分日期一致性。
+   - manifest只证明配置/文件一致，不能独立证明过去已冻结或训练无泄漏。
+   - 当前不会自动复算bootstrap区间、重训模型或验证真实交易收益。
+
+运行示例
+python3.12 -X utf8 -m eth_agent.validate_handoff --predictions B/oos_predictions.csv --manifest B/experiment_manifest.json
+
+未来新增时期或链：请先共同约定新版本与样本，不能把ETH结果移植成其他链的证据。

@@ -1,0 +1,9 @@
+{
+  "mode": "synthetic_demo",
+  "release_lag_days": 2,
+  "availability_basis": "演示假设：观测日后第 2 个 UTC 日开始可用，不是真实发布时间",
+  "limitations": [
+    "全部数据为合成演示数据",
+    "非逐日历史版本"
+  ]
+}

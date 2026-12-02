@@ -1,0 +1,434 @@
+[
+  {
+    "metric": "transaction_count",
+    "horizon": 1,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "transaction_count",
+    "horizon": 1,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "transaction_count",
+    "horizon": 1,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "transaction_count",
+    "horizon": 7,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "transaction_count",
+    "horizon": 7,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "transaction_count",
+    "horizon": 7,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 1,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 1,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 1,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 7,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 7,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "active_addresses",
+    "horizon": 7,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 1,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 1,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 1,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 7,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 7,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "ethereum_dex_volume_usd",
+    "horizon": 7,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 1,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 1,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 1,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 300.0,
+    "model_rmse_bp": 301.0,
+    "delta_ci95_bp": [
+      -3.0,
+      1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 7,
+    "lag": 0,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 7,
+    "lag": 1,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  },
+  {
+    "metric": "combined",
+    "horizon": 7,
+    "lag": 2,
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-01",
+    "n": 100,
+    "baseline_rmse_bp": 800.0,
+    "model_rmse_bp": 805.0,
+    "delta_ci95_bp": [
+      -9.0,
+      -1.0
+    ],
+    "feature_definition": "三项 ln 指标相对前 30 日均值的总体标准化异常值",
+    "lag_definition": "收益起点 t，链上日期 t-1-lag；所有模型必须使用相同评分日期",
+    "evidence_source": "synthetic_fixture:no_actual_model_run",
+    "mode": "synthetic_demo"
+  }
+]

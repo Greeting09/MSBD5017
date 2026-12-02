@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+eth_agent/b_reproduction/
+eth_agent/evaluation_offline.json
+eth_agent/b_integration_verification.json
+trace.json
+queries.jsonl
+question_bank_results.json
+b_verification.json
+reproduced/

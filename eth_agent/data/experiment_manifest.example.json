@@ -1,0 +1,21 @@
+{
+  "experiment_id": "REPLACE_WITH_B_EXPERIMENT_ID",
+  "model_version": "REPLACE_WITH_B_MODEL_VERSION",
+  "frozen_at": "REPLACE_WITH_ACTUAL_TIMESTAMP_WITH_TIMEZONE",
+  "training_end": "2024-12-31",
+  "validation_end": "2025-12-31",
+  "activity_sha256": "REPLACE_WITH_EXACT_ACTIVITY_FILE_SHA256",
+  "evaluation_sha256": "REPLACE_WITH_EXACT_EVALUATION_FILE_SHA256",
+  "predictions_sha256": "REPLACE_WITH_EXACT_PREDICTIONS_FILE_SHA256",
+  "parameters": {
+    "REPLACE_WITH_EACH_MODEL_HORIZON_LAG": {"alpha": "ACTUAL_SELECTED_VALUE", "intercept": "ACTUAL_VALUE", "coefficients": "ACTUAL_VALUES", "scaler": "ACTUAL_TRAINING_PARAMETERS_OR_ARTIFACT_REFERENCE"}
+  },
+  "feature_definitions": {
+    "transaction_count": "REPLACE_WITH_EXACT_FORMULA_AND_WINDOW",
+    "active_addresses": "REPLACE_WITH_EXACT_FORMULA_AND_WINDOW",
+    "ethereum_tvl_usd": "REPLACE_WITH_EXACT_FORMULA_AND_WINDOW",
+    "ethereum_tvl_log_change_1d_z30": "REPLACE_WITH_EXACT_FORMULA_AND_WINDOW"
+  },
+  "baseline_definition": "REPLACE_WITH_EXACT_BASELINE_FEATURES_AND_LAG_ALIGNMENT",
+  "sample_previously_inspected": true
+}

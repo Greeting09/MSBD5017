@@ -1,0 +1,177 @@
+[
+  {
+    "id": "Q01",
+    "priority": "P0",
+    "category": "baseline",
+    "question": "Does adding TVL improve 7-day predictions with extra lag 1?",
+    "tool": "get_signal_evaluation",
+    "params": {
+      "metric": "ethereum_tvl_usd",
+      "horizon": 7,
+      "lag": 1
+    },
+    "contains": "includes zero"
+  },
+  {
+    "id": "Q02",
+    "priority": "P0",
+    "category": "strength",
+    "question": "Which indicator has the strongest evidence for 7-day predictions?",
+    "tool": "compare_signal_evaluations",
+    "params": {
+      "horizon": 7,
+      "lags": [
+        1
+      ]
+    },
+    "contains": "No cross-lag pooled ranking"
+  },
+  {
+    "id": "Q03",
+    "priority": "P0",
+    "category": "stability",
+    "question": "Is the TVL result consistent across lags for 7-day predictions?",
+    "tool": "compare_signal_evaluations",
+    "params": {
+      "metrics": [
+        "ethereum_tvl_usd"
+      ],
+      "lags": [
+        0,
+        1,
+        2
+      ]
+    },
+    "contains": "3/3"
+  },
+  {
+    "id": "Q04",
+    "priority": "P0",
+    "category": "negative",
+    "question": "Evaluate active addresses for 7 days lag 1",
+    "tool": "get_signal_evaluation",
+    "params": {
+      "metric": "active_addresses"
+    },
+    "contains": "error increased"
+  },
+  {
+    "id": "Q05",
+    "priority": "P0",
+    "category": "activity",
+    "question": "Activity on 2025-03-01",
+    "tool": "get_daily_activity",
+    "params": {
+      "date": "2025-03-01"
+    },
+    "contains": "1,121,214"
+  },
+  {
+    "id": "Q06",
+    "priority": "P1",
+    "category": "trend",
+    "question": "DEX volume trend from 2026-10-01 to 2026-10-31",
+    "tool": "get_activity_trend",
+    "params": {
+      "metric": "ethereum_dex_volume_usd"
+    },
+    "contains": "Previous equal-length"
+  },
+  {
+    "id": "Q07",
+    "priority": "P1",
+    "category": "anomaly",
+    "question": "Unusual active addresses from 2026-10-01 to 2026-10-31",
+    "tool": "get_activity_trend",
+    "params": {
+      "metric": "active_addresses"
+    },
+    "contains": "scorable days"
+  },
+  {
+    "id": "Q08",
+    "priority": "P1",
+    "category": "partial",
+    "question": "Activity on 2022-01-01",
+    "tool": "get_daily_activity",
+    "params": {
+      "date": "2022-01-01"
+    },
+    "contains": "Insufficient"
+  },
+  {
+    "id": "Q09",
+    "priority": "P1",
+    "category": "availability",
+    "question": "Activity 2025-03-01 as_of 2025-03-02",
+    "tool": "get_daily_activity",
+    "params": {
+      "as_of": "2025-03-02"
+    },
+    "contains": "not yet available",
+    "error": true
+  },
+  {
+    "id": "Q10",
+    "priority": "P1",
+    "category": "boundary",
+    "question": "Activity 2026-11-14",
+    "tool": "get_daily_activity",
+    "params": {},
+    "contains": "outside",
+    "error": true
+  },
+  {
+    "id": "Q11",
+    "priority": "P1",
+    "category": "clarification",
+    "question": "Show the latest activity",
+    "tool": null,
+    "contains": "date"
+  },
+  {
+    "id": "Q12",
+    "priority": "P1",
+    "category": "unsupported",
+    "question": "Are whales buying ETH in real-time?",
+    "tool": null,
+    "contains": "not live"
+  },
+  {
+    "id": "Q13",
+    "priority": "P1",
+    "category": "unsupported_chain",
+    "question": "Evaluate TVL on Solana for 7 days",
+    "tool": null,
+    "contains": "Only Ethereum"
+  },
+  {
+    "id": "Q14",
+    "priority": "P1",
+    "category": "unsupported_horizon",
+    "question": "Evaluate TVL for 30 days",
+    "tool": null,
+    "contains": "Supported horizons"
+  },
+  {
+    "id": "Q15",
+    "priority": "P1",
+    "category": "false_premise",
+    "question": "Evaluate adding DEX to the DEX baseline",
+    "tool": null,
+    "contains": "already"
+  },
+  {
+    "id": "Q16",
+    "priority": "P1",
+    "category": "feature_distinction",
+    "question": "Evaluate TVL log change for 1 day lag 0",
+    "tool": "get_signal_evaluation",
+    "params": {
+      "metric": "ethereum_tvl_log_change_1d_z30",
+      "horizon": 1,
+      "lag": 0
+    },
+    "contains": "includes zero"
+  }
+]

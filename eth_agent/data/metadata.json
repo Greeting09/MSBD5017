@@ -1,0 +1,6 @@
+{
+  "mode": "snapshot",
+  "release_lag_days": 2,
+  "availability_basis": "Project assumption: available at the start of the second UTC day after observation; historical release timestamps are not available",
+  "limitations": ["Historical snapshot collected on 2026-11-14", "No point-in-time release or revision archive"]
+}
