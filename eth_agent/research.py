@@ -15,6 +15,28 @@ REGISTRY = {
 }
 
 class ResearchStore(EvidenceStore):
+    def get_decision_report(self,date,position,metric='ethereum_tvl_usd',horizon=7,lag=1,chain='ethereum'):
+        """Compose independent paper rules and retrospective research evidence."""
+        decision=self.get_trade_decision(date,position,chain)
+        try:
+            evaluation=self.get_signal_evaluation(metric,horizon,lag,chain)
+        except EvidenceError as error:
+            evaluation={'error':str(error),'metric':metric,'horizon':horizon,'lag':lag}
+        return {'tool':'get_decision_report','decision':decision,'evaluation':evaluation,
+            'action':decision['action'],
+            'evaluation_settings':{'metric':metric,'horizon':horizon,'lag':lag},
+            'evidence_role':'Retrospective full-sample research context only; not an input to the rule action',
+            'action_depends_on_evaluation':False,
+            'report_status':'Experimental historical paper decision, not a validated trading advantage'}
+
+    def get_trade_decision(self,date,position='flat',chain='ethereum'):
+        from .decision import decide
+        return decide(self,date,position,chain)
+
+    def backtest_trade_rules(self,start_date,end_date,fee_bp=10.0,slippage_bp=5.0):
+        from .decision import backtest
+        return backtest(self,start_date,end_date,fee_bp,slippage_bp)
+
     def __init__(self, *args, manifest=None, bundle=None, **kwargs):
         super().__init__(*args, **kwargs)
         if manifest and bundle:

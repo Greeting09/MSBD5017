@@ -22,6 +22,9 @@ def validate_plan(plan):
         if not isinstance(call, dict):
             raise EvidenceError("调用格式错误")
         expected = {"get_daily_activity": ({"date"}, {"as_of", "chain"}),
+                    "get_decision_report": ({"date","position"},{"metric","horizon","lag","chain"}),
+                    "get_trade_decision": ({"date","position"},{"chain"}),
+                    "backtest_trade_rules": ({"start_date","end_date"},{"fee_bp","slippage_bp"}),
                     "get_signal_evaluation": ({"metric", "horizon", "lag"}, {"chain", "model_version"}),
                     "get_activity_trend": ({"start_date", "end_date", "metric"}, {"chain"}),
                     "compare_signal_evaluations": ({"metrics", "horizon", "lags"}, {"chain", "model_version"})}
@@ -32,7 +35,11 @@ def validate_plan(plan):
         if not required <= args.keys() or not args.keys() <= required | optional:
             raise EvidenceError('Missing or unexpected tool arguments')
         for name, value in args.items():
-            if name in ('horizon', 'lag'):
+            if name in ('fee_bp','slippage_bp'):
+                valid = type(value) in (int,float) and 0<=value<=500
+            elif name == 'position':
+                valid = value in ('flat','long')
+            elif name in ('horizon', 'lag'):
                 valid = type(value) is int and value in ((1, 7) if name == 'horizon' else (0, 1, 2))
             elif name == 'lags':
                 valid = isinstance(value, list) and 1 <= len(value) <= 3 and all(type(v) is int and v in (0, 1, 2) for v in value)

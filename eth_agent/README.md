@@ -1,5 +1,25 @@
 # ETH Evidence Research Agent
 
+## Historical paper decisions (experimental)
+
+Paper-decision queries now return a combined English report: Historical Paper Decision, Decision Rationale, Quantitative Evidence (Finding / Baseline comparison / Uncertainty / Research implication), Interpretation and Limitations, and Sources. Default context is TVL level, 7-day horizon, extra lag 1; selected settings are always shown. Add e.g. "with active addresses for 1 day lag 2" to change ONLY the context. "rules only" retains the standalone rule output. Existing evaluation-only queries remain available.
+
+get_decision_report(date, position, metric="ethereum_tvl_usd", horizon=7, lag=1, chain="ethereum") calculates the rule action first and then attaches the independent B evaluation. The returned action_depends_on_evaluation is false. Missing evaluation data does not invent a conclusion or silently alter the rule action. Quantitative evidence is full-sample retrospective context, not a historical-availability claim: it may include observations after the selected decision date. B need not supply additional work to display the existing result.
+
+The example report "Paper decision on 2026-11-13 position=flat" shows WAIT under manual rules alongside TVL context (836.800 vs 833.960 bp; change -2.840 bp; interval [-9.173,+3.289] bp). The report explicitly states that this context does not establish or validate the trading rule. Rulebook version and project experiment IDs distinguish the two sources of reasoning.
+
+```sh
+python -X utf8 -m eth_agent.agent --question "Paper decision on 2026-11-13 position=flat"
+python -X utf8 -m eth_agent.agent --question "Paper decision on 2026-11-13 position=long"
+python -X utf8 -m eth_agent.agent --question "Backtest paper rules from 2026-01-01 to 2026-11-13 fee 10 bp slippage 5 bp"
+```
+
+Rulebook paper-trend-activity-v1 is a new, unvalidated heuristic, NOT B's regression model and NOT a proven statistical signal. At date t reference close it uses prices through t-1 and transaction/address anomalies at t-2 (assumed two-day availability). Entry from flat requires price>SMA30, SMA7>SMA30, both activity Z30>=0, absolute activity Z<=3 and daily volatility<=6%. A long position exits when price<=SMA30 or daily volatility>6%; otherwise HOLD. Flat positions without all entry conditions WAIT. Positions must be explicitly supplied; there are no shorts, leverage, sizing, exchange connections or live orders.
+
+Windows, thresholds and costs are transparent research assumptions, not optimized defaults or personalized risk limits. Confidence/win probability is not calibrated. Passing a threshold does not imply positive expected return. The data ends 2026-11-13; current/live requests are refused. These rules were introduced after the historical sample had been inspected, so simulation is exploratory, not fresh out-of-sample confirmation.
+
+The backtest starts in cash, assumes execution at the daily reference price, charges fee+slippage per side including final liquidation, earns no cash interest and compares with similarly costed buy-and-hold. Reference prices are not executable quotes; order fills, liquidity and intraday stop-loss execution are not modeled. Read observations in --json for the equity path. The reported return includes final liquidation; observations show pre-liquidation daily marks. No rules were changed in response to simulation performance.
+
 Python 3.10+, standard library only. Run from the directory containing eth_agent/.
 
 ## B reproduction package integrated
@@ -82,7 +102,7 @@ Override file paths with --activity, --evaluations and --metadata. No API keys a
 
 ## Validation
 
-41 local tests passed, including the prioritized 16-case offline bank, 24 evaluations, trend calculations, generic/native manifest failures, parameter-pointer tampering, source mapping and prediction-RMSE recomputation. Native B integration tests cover the actual 1,878-row prediction file and B's reference answer. Updated online tool planning is tested with a mock; the online model call was not repeated for this upgrade. Windows managed sandboxes may require permission for temporary-directory tests. Original handoff scripts were not executed. No actual investor tests or additional-chain integrations have been completed.
+56 local tests passed, including the prioritized 16-case offline bank, 24 evaluations, trend calculations, generic/native manifest failures, parameter-pointer tampering, source mapping and prediction-RMSE recomputation. Native B integration tests cover the actual 1,878-row prediction file and B's reference answer. Updated online tool planning is tested with a mock; the online model call was not repeated for this upgrade. Windows managed sandboxes may require permission for temporary-directory tests. Original handoff scripts were not executed. No actual investor tests or additional-chain integrations have been completed.
 
 ## Repository archive bootstrap
 

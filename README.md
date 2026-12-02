@@ -2,6 +2,8 @@
 
 通过英文自然语言查询 Ethereum 历史活动、筛选链上信号，并查看含 DEX 基准比较、置信区间和可追溯来源。Agent 与连接层已接入成员 A/B 数据和 B 的复现包。
 
+新增历史模拟决策：`Paper decision on 2026-11-13 position=flat` 输出规则触发的 BUY/HOLD/EXIT/WAIT，并独立附上 Finding、Baseline comparison、Uncertainty、Research implication 和 Sources；`Backtest paper rules from 2026-01-01 to 2026-11-13` 模拟成本后的规则表现。规则为未验证的研究假设，不是实时指令，也不是B已检验的回归模型。具体条件见 eth_agent/README.md。
+
 ## 快速运行 Agent
 
 Python 3.10+，Agent 与数据核查仅使用标准库，不需要先安装 numpy/pandas。
@@ -51,7 +53,7 @@ python -X utf8 -m eth_agent.evaluate --output question_bank_results.json
 python -X utf8 -m eth_agent.validate_handoff --bundle eth_agent/b_reproduction --predictions eth_agent/b_reproduction/work/dex_baseline_four_indicators/eth_signal_oos_predictions.csv
 ```
 
-41项本地测试和16题离线题库通过。这不等于真实投资者测试或在线模型可靠性评价；本次集成未重新训练或重算bootstrap区间。GitHub Actions将运行相同的离线检查。
+56项本地测试和16题离线题库通过。这不等于真实投资者测试或在线模型可靠性评价；本次集成未重新训练或重算bootstrap区间。GitHub Actions将运行相同的离线检查。
 
 ## 实际仓库目录
 
